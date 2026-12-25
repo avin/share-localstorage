@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Share localStorage</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="popup stack">
+    <div>
+      <h1 id="origin"></h1>
+      <p id="status" class="note"></p>
+    </div>
+
+    <form id="site" class="stack" hidden>
+      <div>
+        <label for="store">Store name</label>
+        <input id="store" list="stores" autocomplete="off" spellcheck="false">
+        <datalist id="stores"></datalist>
+      </div>
+      <p class="note">Sites with the same store name share the same data. If the server already has data for it, that data replaces this site's localStorage.</p>
+      <button id="enable" class="primary">Enable shared localStorage</button>
+      <button id="disable" type="button">Disable</button>
+      <button id="restore" type="button"></button>
+    </form>
+
+    <p id="message" class="note" role="status"></p>
+    <footer><button id="settings" class="link" type="button">Server settings</button></footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

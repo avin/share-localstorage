@@ -1,0 +1,14 @@
+services:
+  share-localstorage:
+    build: .
+    restart: unless-stopped
+    environment:
+      TOKEN: ${TOKEN:?set TOKEN in .env}
+    ports:
+      # Only your reverse proxy is exposed to the outside.
+      - "127.0.0.1:${PORT:-8080}:8080"
+    volumes:
+      - data:/data
+
+volumes:
+  data:
